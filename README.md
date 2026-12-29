@@ -2,7 +2,8 @@
 
 GPUI for Go: a GPU-accelerated UI library for native Mac apps. It follows the concepts of [GPUI](https://github.com/zed-industries/gpui), the Rust library behind the Zed editor, and needs no CGO and no WebView. GoGPUI is an independent project, not affiliated with Zed Industries.
 
-The API can change between versions while the version starts with `v0`.
+> [!WARNING]
+> GoGPUI is experimental and not stable yet. Any `v0` version can change the API without keeping old code working.
 
 ## Install
 
@@ -84,6 +85,7 @@ CGO_ENABLED=0 go build -ldflags="-s -w" .
 
 - macOS only. The shared packages compile for Windows and Linux, which have no window or renderer yet.
 - Tried by hand only on an Apple M4 with macOS 27. macOS 14, displays with 120 Hz, a second display, and Full Keyboard Access are untested.
+- The tests do not pass on Intel Macs yet: some run out of time, and some find code without colors.
 - VoiceOver cannot read the content that GoGPUI draws.
 - Animated GIFs and pictures from the network are not supported.
 
