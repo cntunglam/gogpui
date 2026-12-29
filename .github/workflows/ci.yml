@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Say whether the drawing tests can run
+        run: go test -v -run '^TestDevice$' ./pkg/renderer/metal
+      - run: make test
+      - run: make cross size cover
+        if: matrix.os == 'macos-15'
+
+  # The shader source must compile, and the result must draw the same pictures.
+  rebuilt-shaders:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Install the Metal toolchain if it is missing
+        run: xcrun -sdk macosx metal --version || xcodebuild -downloadComponent MetalToolchain
+      - run: make shaders
+      - run: go test ./pkg/renderer/metal
+      - name: Compile the shaders at run time
+        run: go test -tags gogpui_devshaders ./pkg/renderer/metal

@@ -1,0 +1,5 @@
+go test fuzz v1
+string("")
+[]byte("07C8\x05$")
+string("0000000\u200d")
+byte('\x00')

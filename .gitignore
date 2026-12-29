@@ -1,0 +1,10 @@
+.DS_Store
+*.test
+*.prof
+*.out
+/bin/
+/trial/
+/bench/gpui-rust/target/
+/docs/
+.claude/settings.local.json
+__pycache__/

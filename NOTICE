@@ -1,0 +1,15 @@
+GoGPUI
+
+This product includes software translated from GPUI
+(https://github.com/zed-industries/gpui), developed by Zed Industries and
+licensed under the Apache License, Version 2.0. Translated files say so in
+their header.
+
+This product includes the Inter font, Copyright (c) 2016 The Inter Project
+Authors (https://github.com/rsms/inter), licensed under the SIL Open Font
+License, Version 1.1. See pkg/text/assets/Inter-LICENSE.txt. Programs built
+with GoGPUI embed it.
+
+This product includes data from the Unicode Character Database, Copyright
+(c) 1991-2026 Unicode, Inc., licensed under the Unicode License V3. See
+pkg/text/Unicode-LICENSE.txt.
